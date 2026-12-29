@@ -28,6 +28,14 @@ Partes principais:
 | `vigia_whatsapp.py` | recebe mensagens de contatos escolhidos e pede a um Claude restrito (só leitura + agenda) um resumo |
 | `instalador/` | scripts para montar um instalador |
 
+## Prints
+
+A ilha no topo da tela, nas abas Jarvis, Escritório e Foco:
+
+![Tela principal do Jarvis](docs/jarvis-ilha-principal.png)
+![Ilha do Jarvis na aba Escritório](docs/jarvis-ilha-escritorio.png)
+![Ilha do Jarvis na aba Foco](docs/jarvis-ilha-foco.png)
+
 ## Requisitos
 
 - Windows 10/11, Python 3.11 ou mais novo
