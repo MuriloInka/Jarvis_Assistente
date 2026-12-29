@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("jarvis_theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f3efe6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<title>Jarvis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-app.css">
+</head>
+<body>
+<div class="app">
+  <div class="conn" id="conn" role="status"><span class="dot"></span><span id="connText">conectando…</span></div>
+
+  <section class="stage" id="stage">
+    <canvas id="reactor" aria-hidden="true"></canvas>
+    <button class="mic" id="mic" aria-label="Segure para falar"></button>
+  </section>
+
+  <section class="caption" aria-live="polite">
+    <div class="status" id="status">AGUARDANDO</div>
+    <div class="you" id="you"></div>
+    <div class="said" id="said"></div>
+  </section>
+
+  <section class="dock">
+    <div class="typebar" id="typebar">
+      <input id="typeInput" placeholder="Escreva" aria-label="Escreva para o Jarvis" autocomplete="off" enterkeyhint="send">
+      <button id="typeSend" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </div>
+    <div class="controls">
+      <button class="ghost" id="historyBtn" aria-label="Conversa e opções">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 9h14M5 15h9"/></svg>
+      </button>
+      <div class="meio"><div class="hint" id="hint">Segure a esfera para falar</div><button class="stop" id="stopBtn">Parar</button></div>
+      <button class="ghost" id="typeBtn" aria-label="Digitar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M8 5h8M9 19h6"/></svg>
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet">
+  <header>
+    <h2>Conversa</h2>
+    <button class="ghost" id="closeSheet" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="log" id="log"></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button class="pill-btn" id="handsfree" aria-pressed="false">Escuta contínua</button>
+    <button class="pill-btn" id="themeBtn">Tema claro</button>
+    <button class="pill-btn" id="atalhoBtn">Botão flutuante</button>
+    <button class="pill-btn" id="notifyBtn">Ativar notificações</button>
+  </div>
+</div>
+
+<div class="overlay" id="startOverlay">
+  <div>
+    <canvas id="introOrb" class="intro-orb"></canvas>
+    <h1>JARVIS</h1>
+    <p id="startText">Toque para conectar ao seu PC.</p>
+    <button class="primary" id="startBtn">Iniciar</button>
+  </div>
+</div>
+
+<div class="overlay" id="pairOverlay">
+  <div>
+    <h1>PAREAR</h1>
+    <p>Cole aqui o link de pareamento (ou só a chave depois de <b>k=</b>).</p>
+    <input id="pairInput" class="field" placeholder="https://…?k=…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <br><button class="primary" id="pairBtn">Parear</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="orb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

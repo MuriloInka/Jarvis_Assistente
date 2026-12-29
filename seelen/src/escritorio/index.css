@@ -1,0 +1,20 @@
+html,body{margin:0;background:#000!important;overflow:hidden;width:100%;height:100%}
+#esc{position:fixed;inset:0;font:13px/1.35 "Segoe UI Variable Text","Segoe UI",sans-serif;color:#ece9e1;user-select:none}
+#cena{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;object-fit:cover}
+#rotulos,#baloes{position:absolute;inset:0;pointer-events:none}
+.rot{position:absolute;transform:translate(-50%,0);padding:3px 10px;border-radius:99px;background:rgba(10,11,15,.88);font-weight:600;font-size:12.5px;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.rot i{width:7px;height:7px;border-radius:50%;background:#55565e}.rot.on i{background:#4fd18b;box-shadow:0 0 8px #4fd18b}
+.rot small{font-weight:400;color:#a9a69f}
+.vaga{opacity:.75}
+.bal{position:absolute;left:0;top:0;will-change:transform;max-width:260px;padding:5px 11px;border-radius:12px;background:#f6f2e9;color:#16130c;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bal::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#f6f2e9}
+.bal.leve{background:rgba(246,242,233,.9);font-weight:500}
+#painel{position:absolute;right:22px;bottom:84px;width:300px;padding:12px 14px;border-radius:16px;background:rgba(10,11,15,.9)}
+#painel b{display:block;font-size:14px}#resumo{display:block;color:#a9a69f;margin-bottom:6px}
+#feitas{list-style:none;margin:0;padding:0;font-size:12px;color:#a9a69f}#feitas li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0}#feitas li b{display:inline;color:#ece9e1;font-size:12px}
+/* TV: desliga quando as janelas cobrem a área de trabalho e liga quando ela aparece */
+#esc.desligada{opacity:0}
+#esc.liga{animation:tv .62s cubic-bezier(.2,.8,.25,1) both;transform-origin:50% 50%}
+#esc.liga::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));animation:linhas .9s ease-out both}
+@keyframes tv{0%{transform:scale(0,.003);filter:brightness(8)}18%{transform:scale(1,.003);filter:brightness(8)}55%{transform:scale(1,1.02);filter:brightness(1.8) contrast(1.3)}75%{transform:scale(1,.99);filter:brightness(1.2)}100%{transform:none;filter:none}}
+@keyframes linhas{0%,55%{opacity:1}100%{opacity:0}}

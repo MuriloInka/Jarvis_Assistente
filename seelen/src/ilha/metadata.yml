@@ -1,0 +1,12 @@
+id: "@jarvis/ilha"
+metadata:
+  displayName: Jarvis Ilha
+  description: Ilha do Jarvis no topo da tela.
+icon: PiBrainFill
+preset: Overlay
+instances: Single
+lazy: false
+html: !include index.html
+js: !include index.js
+css: !include index.css
+settings: []

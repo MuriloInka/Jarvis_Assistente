@@ -1,0 +1,15 @@
+isReorderDisabled: false
+left:
+- '@seelen/tb-calendar-popup'
+- '@default/focused-app'
+center: []
+right:
+- '@seelen/tb-system-tray'
+- '@seelen/tb-keyboard-selector'
+- '@seelen/tb-bluetooth-popup'
+- '@seelen/tb-network-popup'
+- '@seelen/tb-media-popup'
+- '@default/power'
+- '@seelen/tb-notifications'
+- '@seelen/tb-quick-settings'
+- '@seelen/tb-user-menu'

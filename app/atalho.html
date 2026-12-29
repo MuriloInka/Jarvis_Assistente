@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Botão flutuante</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#07080b;color:#f0ece2;font:16px/1.55 -apple-system,Inter,system-ui,sans-serif;padding:calc(20px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:auto}
+a{color:#e0c27a;display:inline-block;padding:10px 0}
+h1{font-size:26px;line-height:1.2;margin:8px 0 8px;letter-spacing:-.02em}
+h2{font-size:19px;margin:34px 0 6px}
+p{color:#b9b4a8;margin:6px 0 14px}
+ol{padding-left:24px;margin:0}
+li{margin:12px 0;padding-left:4px}
+li::marker{color:#d8b25a;font-weight:600}
+b{color:#fff;font-weight:600}
+.copia{display:flex;gap:10px;align-items:center;margin:8px 0;background:#14151a;border-radius:18px;padding:8px 8px 8px 16px}
+.copia code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:14px ui-monospace,Menlo,monospace;color:#d9d4c8}
+button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#d8b25a;color:#17130a;font:600 15px -apple-system,system-ui;cursor:pointer}
+button:active{transform:scale(.96)}
+button:focus-visible,a:focus-visible{outline:2px solid #4f86ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <a href="./" id="volta">Voltar ao Jarvis</a>
+  <h1>Botão do Jarvis sobre qualquer app</h1>
+  <p>O botão flutuante é o AssistiveTouch, do próprio iPhone. Ele abre um menu do Jarvis que desce do topo da tela sem sair do app em que você está.</p>
+
+  <h2>O endereço para colar</h2>
+  <div class="copia"><code id="url"></code><button data-k="1">Copiar endereço</button></div>
+  <p>O endereço copiado já leva a sua chave. Não mande para ninguém e não compartilhe o atalho: quem tiver ele controla o seu Jarvis.</p>
+
+  <h2>Atalho 1: Jarvis</h2>
+  <ol>
+    <li>No app <b>Atalhos</b>, toque em <b>+</b> e dê o nome <b>Jarvis</b>.</li>
+    <li>Adicione <b>Obter Conteúdo do URL</b> e cole o endereço no lugar do URL. Não precisa de cabeçalho.</li>
+    <li>Adicione <b>Escolher da Lista</b>, usando o resultado anterior.</li>
+    <li>Adicione outro <b>Obter Conteúdo do URL</b>, com o mesmo endereço. Toque na seta, mude o método para <b>POST</b> e, em <b>Corpo do Pedido (JSON)</b>, adicione um campo <b>Texto</b> de nome <b>o</b> com o valor <b>Item Escolhido</b>.</li>
+    <li>Adicione <b>Mostrar Notificação</b> com o resultado.</li>
+  </ol>
+
+  <h2>Atalho 2: Falar com o Jarvis</h2>
+  <ol>
+    <li>Crie outro atalho e adicione <b>Ditar Texto</b>.</li>
+    <li>Adicione <b>Obter Conteúdo do URL</b> igual ao POST acima, com o campo <b>o</b> valendo <b>Texto Ditado</b>.</li>
+    <li>Adicione <b>Falar Texto</b> ou <b>Mostrar Resultado</b>.</li>
+  </ol>
+
+  <h2>Ligar o botão flutuante</h2>
+  <ol>
+    <li>Abra <b>Ajustes &gt; Acessibilidade &gt; Toque &gt; AssistiveTouch</b> e ligue.</li>
+    <li>Em <b>Ações Personalizadas</b>, escolha <b>Um Toque</b>: atalho <b>Jarvis</b>.</li>
+    <li>Em <b>Dois Toques</b>: atalho <b>Falar com o Jarvis</b>.</li>
+  </ol>
+  <p>Os nomes podem mudar um pouco conforme a versão do iOS. Se preferir sem botão na tela: Ajustes &gt; Acessibilidade &gt; Toque &gt; Tocar Atrás.</p>
+</main>
+<script>
+let k = new URLSearchParams(location.search).get("k"); try { k = k || localStorage.getItem("jarvis_key"); } catch {}
+document.getElementById("url").textContent = location.origin + "/api/atalho";
+if (!k) document.getElementById("url").textContent = "Abra esta página pelo app do Jarvis"; else fetch(`api/info?k=${encodeURIComponent(k)}`).then(r => { if (r.status === 401) { k = null; document.getElementById("url").textContent = "Chave antiga: abra o link do PC de novo"; } }).catch(() => {});
+if (k) document.getElementById("volta").href = "./?k=" + encodeURIComponent(k);
+document.querySelectorAll("button").forEach(b => { const n = b.textContent; b.onclick = async () => {
+  const t = k && `${location.origin}/api/atalho?k=${encodeURIComponent(k)}`;
+  try { if (!t) throw 0; await navigator.clipboard.writeText(t); b.textContent = "Copiado"; } catch { b.textContent = "Não deu"; }
+  setTimeout(() => b.textContent = n, 1500);
+}; });
+</script>
+</body>
+</html>

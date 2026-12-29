@@ -1,0 +1,5 @@
+html,body{margin:0;overflow:hidden;background:transparent!important}
+#nervo{width:340px;box-sizing:border-box;padding:14px;border-radius:14px;background:rgba(13,15,20,.93);border:1px solid rgba(255,255,255,.1);color:#f0eee8;font:14px/1.45 "Segoe UI Variable","Segoe UI",sans-serif}
+#topo{display:flex;gap:12px;align-items:center}#esf{width:84px;height:84px}#topo strong{display:block;font-size:17px}#est,#modo{display:block;color:#b9b6ae}#modo{color:var(--cor)}
+#falas{max-height:170px;overflow:auto;margin:8px 0}#falas:empty{display:none}#falas p{margin:6px 0}#falas .you{color:#9fc4ff}#falas .sys{color:#8b8f98}
+#bot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{all:unset;text-align:center;padding:9px 4px;border-radius:8px;background:rgba(255,255,255,.08);cursor:pointer}button:hover{background:rgba(255,255,255,.17)}button:focus-visible{outline:2px solid var(--cor)}#fala{background:var(--cor);color:#14110a;font-weight:600}

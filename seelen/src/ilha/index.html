@@ -1,0 +1,22 @@
+<div id="ilha" data-modo="fechada" data-estado="off" data-pagina="jarvis">
+  <div id="sombra"></div><svg id="fundo" width="660" height="300" aria-hidden="true"><path id="forma"/></svg>
+  <div id="corpo">
+    <canvas id="aura" width="165" height="75" aria-hidden="true"></canvas>
+    <canvas id="esf" aria-hidden="true"></canvas>
+    <div class="cena c-fechada"><span id="ctxt"></span><span id="barras" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="cdir"></span></div>
+    <div class="cena c-falando" role="status"><strong id="fest" data-e></strong><span id="ftxt" data-e></span></div>
+    <div class="cena c-alerta" role="alert"><div><strong id="atit" data-e></strong><span id="atxt" data-e></span></div><button id="abtn" class="pri" data-e hidden></button></div>
+    <div class="cena c-aberta">
+      <div id="abas" role="tablist" aria-label="Páginas da ilha"><i id="pil"></i><button role="tab" data-p="jarvis">Jarvis</button><button role="tab" data-p="musica">Música</button><button role="tab" data-p="foco">Foco</button><button role="tab" data-p="dia">Tarefas</button><button role="tab" data-p="prat">Arquivos</button><button role="tab" data-p="avisos">Avisos</button><button id="fixa" aria-pressed="false">Fixar</button></div>
+      <section id="p-jarvis"><canvas id="esf2" data-e aria-hidden="true"></canvas><div class="dir"><span id="jest" data-e></span><div id="jfalas" data-e></div><div class="bot" data-e><button id="jfala" class="pri">Falar</button><button id="jpara">Parar</button><button id="jdorme">Dormir</button></div></div></section>
+      <section id="p-musica" hidden><img id="mcapa" data-e alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><div class="dir"><strong id="mtit" data-e></strong><span id="maut" data-e></span><div id="mprog" data-e role="slider" tabindex="0" aria-label="Posição na faixa" aria-valuemin="0" aria-valuemax="100"><i id="mbar"></i></div><div id="mbtn" data-e class="bot cen"><button id="mletra" aria-pressed="false">Letra</button><button id="mant" aria-label="Anterior">⏮</button><button id="mplay" class="pri">▶</button><button id="mprox" aria-label="Próxima">⏭</button><label id="mvol">Volume<input id="vol" type="range" min="0" max="100"></label></div></div><div id="letras" hidden aria-live="off"></div></section>
+      <section id="p-foco" hidden><div id="anelf" data-e><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="arco" cx="60" cy="60" r="52"/></svg><b id="fhora">25:00</b></div><div class="dir"><span id="fnome" data-e></span><div class="bot" data-e><button class="pri" data-t="1500" data-n="Pomodoro">25 min</button><button data-t="3000" data-n="Foco longo">50 min</button><button data-t="300" data-n="Pausa">Pausa 5</button><button data-t="900" data-n="Pausa longa">Pausa 15</button></div><div class="bot" data-e><button id="fmais">Mais 5 min</button><button id="fpara">Encerrar</button></div></div></section>
+      <section id="p-dia" hidden><form id="fnova" data-e><input id="nova" maxlength="160" autocomplete="off" aria-label="Nova tarefa" placeholder="Nova tarefa, ou fale: Jarvis, anota a tarefa…"><button class="pri">Anotar</button></form><div id="lista" class="rola"></div></section>
+      <section id="p-prat" hidden><div id="zona" data-e><div id="prat"></div></div><div class="bot" data-e><button id="pcola" class="pri">Colar arquivo</button><button id="plimpa">Limpar</button></div></section>
+      <section id="p-avisos" hidden><div id="avisos" class="rola"></div><button id="alimpa">Limpar tudo</button></section>
+      <div id="diz" role="status"></div>
+    </div>
+  </div>
+  <svg id="contorno" width="660" height="300" aria-hidden="true"><defs><linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="var(--luz)"/><stop offset="1" stop-color="var(--luz2)"/></linearGradient></defs><path id="fio" pathLength="100"/></svg>
+  <canvas id="faiscas" width="660" height="300" aria-hidden="true"></canvas>
+</div>

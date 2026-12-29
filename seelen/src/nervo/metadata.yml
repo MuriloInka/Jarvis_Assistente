@@ -1,0 +1,12 @@
+id: "@jarvis/nervo"
+metadata:
+  displayName: Jarvis Nervo
+  description: Estado e controles do Jarvis.
+icon: PiBrainFill
+preset: Popup
+instances: Single
+lazy: true
+html: !include index.html
+js: !include index.js
+css: !include index.css
+settings: []

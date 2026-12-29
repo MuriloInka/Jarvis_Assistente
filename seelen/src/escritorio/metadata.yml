@@ -1,0 +1,12 @@
+id: "@jarvis/escritorio"
+metadata:
+  displayName: Jarvis Escritório
+  description: Os agentes do Jarvis vivendo na área de trabalho.
+icon: PiBrainFill
+preset: Desktop
+instances: Single
+lazy: false
+html: !include index.html
+js: !include index.js
+css: !include index.css
+settings: []

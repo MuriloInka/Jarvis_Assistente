@@ -1,0 +1,8 @@
+id: "@jarvis/vidro"
+metadata:
+  displayName: Jarvis Vidro
+  description: Barra limpa, dock de vidro e cantos bem arredondados, no espírito dos celulares.
+styles:
+  "@seelen/fancy-toolbar": !include barra.css
+  "@seelen/weg": !include dock.css
+sharedStyles: !include geral.css

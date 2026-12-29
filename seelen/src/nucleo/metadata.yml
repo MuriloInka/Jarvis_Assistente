@@ -1,0 +1,12 @@
+id: "@jarvis/nucleo"
+metadata:
+  displayName: Jarvis Núcleo
+  description: A esfera do Jarvis na área de trabalho.
+icon: PiBrainFill
+preset: Desktop
+instances: Single
+lazy: false
+html: !include index.html
+js: !include index.js
+css: !include index.css
+settings: []

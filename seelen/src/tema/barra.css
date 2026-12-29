@@ -1,0 +1,6 @@
+.ft-bar{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.12))!important;box-shadow:none!important;border:0!important;padding-inline:20px!important;color:#fff!important;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif!important;font-weight:600!important}
+.ft-bar-item{color:#fff!important;font-weight:600!important;font-size:14px!important;border-radius:99px!important;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.ft-bar-item-clickable:hover{background:rgba(255,255,255,.18)!important}
+.ft-bar-item-badge{border-radius:99px!important}
+.ft-bar-item{transition:background .2s,transform .4s cubic-bezier(.16,1,.3,1)!important}
+.ft-bar-item-clickable:active{transform:scale(.9)!important;transition-duration:.08s!important}

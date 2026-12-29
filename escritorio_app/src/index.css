@@ -1,0 +1,39 @@
+html,body{margin:0;background:transparent!important;overflow:hidden;height:100%}
+#ilha{--cor:#d8b25a;--luz:#d8b25a;--luz2:#5a78ff;position:fixed;inset:0;width:620px;height:420px;font:14px/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif;color:#f5f4f1;user-select:none;transition:opacity .35s}
+body.leve #ilha{opacity:0}
+#fundo{position:absolute;inset:0}#forma{fill:#000}
+/* sombra macia que acompanha o tamanho da ilha, saindo da borda direita */
+#sombra{position:absolute;right:-30px;top:50%;width:200px;height:300px;transform-origin:100% 50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.28) 55%,transparent);will-change:transform;pointer-events:none}
+#corpo{position:absolute;inset:0;will-change:clip-path;contain:strict}
+#aura{position:absolute;inset:0;width:620px;height:420px}
+#contorno,#faiscas{position:absolute;inset:0;pointer-events:none}#contorno{overflow:visible}
+#fio{fill:none;stroke:url(#gf);stroke-width:2;stroke-linecap:round;stroke-dasharray:22 78;opacity:0;transition:opacity .5s;clip-path:inset(0 1px 0 -20px)}
+#ilha[data-estado=ativo] #fio{opacity:1;animation:corre 1.5s linear infinite}
+#ilha[data-estado=reuniao] #fio{opacity:.95;stroke-dasharray:46 54;animation:corre 2.6s linear infinite}
+#ilha[data-modo=aberta] #fio{opacity:.4;animation:corre 5s steps(150) infinite}
+@keyframes corre{to{stroke-dashoffset:-100}}
+/* cenas: fechada (vertical, letras em pé) e aberta (o escritório) */
+.cena{position:absolute;right:0;top:50%;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;box-sizing:border-box}
+.cena.on{opacity:1;visibility:visible;transition:opacity .4s .12s,visibility 0s}
+.c-fechada{width:40px;height:214px;margin-top:-107px;display:flex;flex-direction:column;align-items:center;padding:16px 0 14px}
+#esf{width:30px;height:30px;flex:none}
+#letras{writing-mode:vertical-rl;text-orientation:upright;font-size:12px;font-weight:600;letter-spacing:0;line-height:1;color:#f5f4f1}
+#luz{width:7px;height:7px;border-radius:50%;background:#55544f;margin-top:auto;transition:background .4s,box-shadow .4s}
+#ilha[data-estado=ativo] #luz{background:var(--cor);box-shadow:0 0 8px var(--cor)}
+#ilha[data-estado=reuniao] #luz{background:#fff;box-shadow:0 0 9px var(--cor)}
+body.off #luz{background:#c0675f;box-shadow:none}
+.c-aberta{width:578px;height:372px;margin-top:-186px;padding:12px 12px 12px 22px}
+header{display:flex;align-items:center;gap:8px;height:36px}
+#esf2{width:36px;height:36px;flex:none}
+header b{display:block;font-size:13.5px;font-weight:600}#resumo{display:block;color:#9d9a93;font-size:11.5px}
+#feitas{list-style:none;margin:0 0 0 auto;padding:0;font-size:10.5px;color:#7c7972;text-align:right;max-width:240px}
+#feitas li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#feitas li:nth-child(n+3){display:none}#feitas li b{display:inline;color:#cfccc5;font-size:10.5px;font-weight:600}
+#esc{position:relative;margin-top:8px;width:540px;height:304px;border-radius:14px;overflow:hidden;background:#0d0f14}
+#cena{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#rotulos,#baloes{position:absolute;inset:0;pointer-events:none}
+.rot{position:absolute;transform:translate(-50%,0);padding:2px 5px;border-radius:99px;background:rgba(0,0,0,.82);color:#f5f4f1;font-weight:600;font-size:9px;letter-spacing:-.2px;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.rot i{width:6px;height:6px;border-radius:50%;background:#55565e}.rot.on i{background:var(--cor);box-shadow:0 0 7px var(--cor)}
+.vaga{opacity:.6}
+.bal{position:absolute;left:0;top:0;will-change:transform;max-width:200px;padding:3px 8px;border-radius:9px;background:#f6f2e9;color:#16130c;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bal::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:#f6f2e9}
+.bal.leve{background:rgba(246,242,233,.9);font-weight:500}
